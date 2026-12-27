@@ -25,7 +25,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -q Happystreamku_source_v1.zip
+        run: unzip -q Happystreamku_source_v1-2.zip
 
       - name: Build APK
         run: gradle -p Happystreamku assembleDebug
