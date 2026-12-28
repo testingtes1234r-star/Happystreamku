@@ -1,17 +1,16 @@
-name: Happystreamku V14 APK
+name: Build Happystreamku APK
 
-"on":
+on:
 workflow_dispatch:
 push:
-branches:
-- main
+branches: [main]
 
 jobs:
 build:
 runs-on: ubuntu-latest
 
 steps:
-  - name: Checkout repository
+  - name: Checkout
     uses: actions/checkout@v4
 
   - name: Setup Java
@@ -25,17 +24,13 @@ steps:
     with:
       gradle-version: '8.9'
 
-  - name: Check project
-    run: |
-      ls -la
-      test -f Happystreamku/settings.gradle.kts
-      test -f Happystreamku/app/build.gradle.kts
+  - name: Extract project
+    run: unzip -oq Happystreamku_V14_source.zip
 
   - name: Build APK
-    run: |
-      gradle -p Happystreamku assembleDebug --stacktrace --no-daemon
+    run: gradle -p Happystreamku assembleDebug
 
-  - name: Upload APK
+  - name: Save APK
     uses: actions/upload-artifact@v4
     with:
       name: Happystreamku-V14-APK
