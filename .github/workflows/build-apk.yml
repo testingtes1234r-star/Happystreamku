@@ -1,6 +1,6 @@
-name: Build Happystreamku V14 APK
+name: Happystreamku V14 APK
 
-on:
+"on":
 workflow_dispatch:
 push:
 branches:
@@ -8,14 +8,13 @@ branches:
 
 jobs:
 build:
-name: Build Android APK
 runs-on: ubuntu-latest
 
 steps:
   - name: Checkout repository
     uses: actions/checkout@v4
 
-  - name: Setup Java 17
+  - name: Setup Java
     uses: actions/setup-java@v4
     with:
       distribution: temurin
@@ -26,21 +25,15 @@ steps:
     with:
       gradle-version: '8.9'
 
-  - name: Check source ZIP
+  - name: Check project
     run: |
-      test -f Happystreamku_V14_source.zip
-
-  - name: Extract source
-    run: |
-      unzip -oq Happystreamku_V14_source.zip \
-        -x '.github/workflows/build-apk.yml'
-
+      ls -la
       test -f Happystreamku/settings.gradle.kts
-      test -f Happystreamku/build.gradle.kts
       test -f Happystreamku/app/build.gradle.kts
 
   - name: Build APK
-    run: gradle -p Happystreamku assembleDebug --stacktrace --no-daemon
+    run: |
+      gradle -p Happystreamku assembleDebug --stacktrace --no-daemon
 
   - name: Upload APK
     uses: actions/upload-artifact@v4
